@@ -1,17 +1,94 @@
-# React + Vite
+# 🚀 Antony Jees — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Welcome to my personal portfolio! I am a **Software Engineer & AI Master's Student** currently based in Berlin, Germany. This project showcases my journey, professional experience, key projects, and the technical skills I've built over 3+ years in the industry.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🏗️ Tech Stack
 
-## React Compiler
+This project is built with a modern frontend stack designed for performance, accessibility, and high aesthetic appeal:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** [React 19](https://react.dev/)
+- **Build Tool:** [Vite 7](https://vitejs.dev/)
+- **Styling:** [Tailwind CSS 4](https://tailwindcss.com/)
+- **Animations:** [Framer Motion](https://www.framer.com/motion/)
+- **Icons:** [Lucide React](https://lucide.dev/)
+- **Smooth Scrolling:** [React Scroll](https://www.npmjs.com/package/react-scroll)
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## ✨ Features
+
+- **Responsive Design:** Fully optimized for mobile, tablet, and desktop.
+- **Micro-Animations:** Subtle hover effects and scroll-based animations for an interactive experience.
+- **Project Showcase:** Detailed highlight of my primary professional projects with tech stack and descriptions.
+- **Experience Timeline:** A structured overview of my professional growth across different industries.
+- **Dynamic Skills Section:** Categorized technical competencies including Languages, Backend, and DevOps.
+- **Contact Form:** A direct way to reach out for collaborations or inquiries.
+
+---
+
+## 🛠️ Getting Started
+
+### Prerequisites
+
+Ensure you have **Node.js (v18+)** and **npm** installed on your machine.
+
+### Installation
+
+1.  **Clone the repository:**
+    ```bash
+    git clone git@github.com:AntonyJees/portfolio.git
+    cd portfolio
+    ```
+
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
+
+3.  **Run the development server:**
+    ```bash
+    npm run dev
+    ```
+    The site will be available at `http://localhost:5173/`.
+
+### Building for Production
+
+To create an optimized production build:
+```bash
+npm run build
+```
+The output will be in the `dist/` directory.
+
+---
+
+## 📤 Pushing Changes to GitHub
+
+If you've made changes and want to share them on GitHub, follow these steps:
+
+1.  **Stage your changes:**
+    ```bash
+    git add .
+    ```
+
+2.  **Commit your changes:**
+    ```bash
+    git commit -m "Describe your changes here"
+    ```
+
+3.  **Push to the main branch:**
+    ```bash
+    git push origin main
+    ```
+
+---
+
+## 📬 Contact
+
+If you'd like to get in touch, feel free to reach out via the contact form on my [website](http://localhost:5173/) or connect with me on professional networks.
+
+---
+
+*Made with ❤️ by Antony Jees*
 
