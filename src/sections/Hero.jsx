@@ -1,106 +1,188 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Mail, Download } from "lucide-react";
+import { ArrowRight, Mail, Download, Terminal } from "lucide-react";
 import { Link } from "react-scroll";
 import antonyJeesImg from "../assets/images/antonyjees.png";
 
+const TypingText = ({ text, delay = 0 }) => {
+    const [displayText, setDisplayText] = useState("");
+    const [showCursor, setShowCursor] = useState(true);
+
+    useEffect(() => {
+        const timeout = setTimeout(() => {
+            let i = 0;
+            const interval = setInterval(() => {
+                if (i < text.length) {
+                    setDisplayText(text.substring(0, i + 1));
+                    i++;
+                } else {
+                    clearInterval(interval);
+                }
+            }, 50);
+            return () => clearInterval(interval);
+        }, delay);
+        return () => clearTimeout(timeout);
+    }, [text, delay]);
+
+    useEffect(() => {
+        const cursorInterval = setInterval(() => {
+            setShowCursor(prev => !prev);
+        }, 530);
+        return () => clearInterval(cursorInterval);
+    }, []);
+
+    return (
+        <span>
+            {displayText}
+            <span className={`${showCursor ? 'opacity-100' : 'opacity-0'} transition-opacity`}>_</span>
+        </span>
+    );
+};
+
 const Hero = () => {
+    const [bootComplete, setBootComplete] = useState(false);
+    const [lines, setLines] = useState([]);
+
+    const bootSequence = [
+        { text: "Initializing macOS shell...", delay: 0 },
+        { text: "Loading environment variables...", delay: 400 },
+        { text: "Connecting to secure node...", delay: 800 },
+        { text: "Access granted: antonyjees", delay: 1200 },
+        { text: "", delay: 1600 },
+    ];
+
+    useEffect(() => {
+        bootSequence.forEach((line, index) => {
+            setTimeout(() => {
+                setLines(prev => [...prev, line.text]);
+                if (index === bootSequence.length - 1) {
+                    setTimeout(() => setBootComplete(true), 300);
+                }
+            }, line.delay);
+        });
+    }, []);
+
     return (
         <section
             id="hero"
-            className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black"
+            className="relative min-h-screen flex items-center justify-center overflow-hidden transition-colors duration-300"
         >
-            {/* Dynamic Background Pattern */}
-            <div className="absolute inset-0 w-full h-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900/20 via-black to-black"></div>
-
-            {/* Animated Blobs */}
-            <div className="absolute top-0 -left-4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
-            <div className="absolute top-0 -right-4 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
-            <div className="absolute -bottom-8 left-20 w-72 h-72 bg-indigo-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
-
-            <div className="relative z-10 max-w-6xl mx-auto px-6">
-                <div className="flex flex-col-reverse md:flex-row items-center justify-center gap-12 md:gap-20">
+            <div className="relative z-10 max-w-6xl mx-auto px-6 pb-12 md:pb-0">
+                <div className="flex flex-col-reverse lg:flex-row items-center justify-center gap-12 lg:gap-24">
 
                     {/* Text Content */}
                     <motion.div
-                        initial={{ opacity: 0, x: -50 }}
+                        initial={{ opacity: 0, x: -30 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.8 }}
-                        className="text-center md:text-left max-w-2xl"
+                        className="text-center lg:text-left max-w-2xl font-mono"
                     >
-                        <div className="inline-block mb-4 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm">
-                            <span className="text-blue-400 text-sm font-medium tracking-wide">
-                                Available for new opportunities
-                            </span>
+                        {/* Boot sequence */}
+                        <div className="mb-8 text-left opacity-40 dark:opacity-40 text-gray-800 dark:text-white">
+                            {lines.map((line, i) => (
+                                <motion.div
+                                    key={i}
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    className="text-[10px] mb-1 tracking-wider"
+                                >
+                                    {line}
+                                </motion.div>
+                            ))}
                         </div>
 
-                        <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 text-white leading-tight">
-                            Hi, I'm <br />
-                            <span className="bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">Antony Jees</span>
-                        </h1>
-
-                        <p className="text-xl md:text-2xl text-gray-300 mb-8 font-light leading-relaxed">
-                            Software Engineer & AI Master's Student.
-                            <br />
-                            <span className="text-gray-400 text-lg">
-                                AI Master’s student | 3+ years Software Engineer | Turning code into intelligent solutions.
-                            </span>
-                        </p>
-
-                        <div className="flex flex-col sm:flex-row items-center md:justify-start justify-center gap-4">
-                            <Link
-                                to="projects"
-                                smooth={true}
-                                duration={500}
-                                className="px-8 py-3.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-medium transition-all shadow-lg hover:shadow-blue-500/25 flex items-center gap-2 cursor-pointer"
+                        {bootComplete && (
+                            <motion.div
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5 }}
                             >
-                                View Projects
-                                <ArrowRight size={18} />
-                            </Link>
+                                <div className="inline-flex items-center gap-2 mb-6 px-3 py-1 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 backdrop-blur-sm">
+                                    <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                                    <span className="text-gray-600 dark:text-white/60 text-[10px] uppercase tracking-[0.2em]">
+                                        Node Status: Active
+                                    </span>
+                                </div>
 
-                            <Link
-                                to="contact"
-                                smooth={true}
-                                duration={500}
-                                className="px-8 py-3.5 rounded-full border border-white/20 hover:bg-white/5 text-white font-medium transition-all backdrop-blur-sm flex items-center gap-2 cursor-pointer"
-                            >
-                                Contact Me
-                                <Mail size={18} />
-                            </Link>
+                                <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-8 leading-[1.1]">
+                                    <span className="text-gray-400 dark:text-white/30 text-xl md:text-2xl block mb-4">
+                                        antonyjees ~ %
+                                    </span>
+                                    <span className="text-gray-800 dark:text-white">
+                                        <TypingText text="Antony Jees" delay={200} />
+                                    </span>
+                                </h1>
 
-                            <a
-                                href="/Antony_Jees_CV.pdf"
-                                download="Antony_Jees_CV.pdf"
-                                className="px-8 py-3.5 rounded-full border border-white/20 hover:bg-white/5 text-white font-medium transition-all backdrop-blur-sm flex items-center gap-2 cursor-pointer"
-                            >
-                                Download CV
-                                <Download size={18} />
-                            </a>
-                        </div>
+                                <div className="text-gray-600 dark:text-white/60 text-lg md:text-xl mb-12 font-mono leading-relaxed max-w-lg text-center lg:text-left">
+                                    <p className="mb-4">
+                                        Software Engineer & AI Master's Student building intelligent solutions for the modern web.
+                                    </p>
+                                </div>
+
+                                <div className="flex flex-wrap items-center lg:justify-start justify-center gap-4">
+                                    <Link
+                                        to="projects"
+                                        smooth={true}
+                                        duration={500}
+                                        className="px-8 py-4 bg-gray-900 text-white dark:bg-white dark:text-black font-bold text-sm rounded-xl hover:bg-black/90 dark:hover:bg-white/90 transition-all cursor-pointer shadow-lg dark:shadow-[0_20px_50px_rgba(255,255,255,0.1)]"
+                                    >
+                                        View Projects
+                                    </Link>
+
+                                    <Link
+                                        to="contact"
+                                        smooth={true}
+                                        duration={500}
+                                        className="px-8 py-4 border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 backdrop-blur-md text-gray-800 dark:text-white font-bold text-sm rounded-xl hover:bg-black/10 dark:hover:bg-white/10 transition-all cursor-pointer"
+                                    >
+                                        Get in Touch
+                                    </Link>
+
+                                    <a
+                                        href="/Antony_Jees_CV.pdf"
+                                        download="Antony_Jees_CV.pdf"
+                                        className="px-8 py-4 border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 backdrop-blur-md text-gray-500 dark:text-white/60 hover:text-gray-800 dark:hover:text-white font-bold text-sm rounded-xl hover:bg-black/10 dark:hover:bg-white/10 transition-all cursor-pointer flex items-center gap-2"
+                                    >
+                                        Download CV <Download size={16} />
+                                    </a>
+                                </div>
+
+                            </motion.div>
+                        )}
                     </motion.div>
 
-                    {/* Profile Image */}
+                    {/* Profile Image — MacBook Terminal Style */}
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.5, x: 50 }}
-                        animate={{ opacity: 1, scale: 1, x: 0 }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
-                        className="relative"
+                        initial={{ opacity: 0, scale: 0.9, rotateY: 10 }}
+                        animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+                        transition={{ duration: 1, delay: 1 }}
+                        className="relative perspective-1000 animate-float"
                     >
-                        <div className="w-64 h-64 md:w-80 md:h-80 relative z-10">
-                            <div className="absolute inset-0 bg-gradient-to-tr from-blue-500 to-purple-500 rounded-full blur-2xl opacity-20 animate-pulse"></div>
-                            <div className="w-full h-full rounded-full border-4 border-white/10 bg-black/50 backdrop-blur-sm overflow-hidden shadow-2xl relative">
+                        {/* Glow effect */}
+                        <div className="absolute -inset-4 bg-blue-500/20 dark:bg-blue-400/10 rounded-full blur-3xl opacity-50"></div>
+                        
+                        <div className="w-64 h-64 md:w-80 md:h-80 mac-glass rounded-2xl p-0.5 relative overflow-hidden group">
+                            {/* Terminal window frame */}
+                            <div className="absolute top-0 left-0 w-full h-10 bg-black/5 dark:bg-white/5 border-b border-black/5 dark:border-white/10 flex items-center justify-between px-4 z-20">
+                                <div className="flex items-center gap-2">
+                                    <div className="w-3 h-3 rounded-full mac-button-red shadow-inner"></div>
+                                    <div className="w-3 h-3 rounded-full mac-button-yellow shadow-inner"></div>
+                                    <div className="w-3 h-3 rounded-full mac-button-green shadow-inner"></div>
+                                </div>
+                                <div className="text-gray-400 dark:text-white/20 text-[10px] font-mono tracking-widest uppercase">
+                                    profile_image.png
+                                </div>
+                                <div className="w-10"></div> {/* Spacer */}
+                            </div>
+
+                            <div className="w-full h-full pt-10 relative z-10 overflow-hidden">
                                 <img
                                     src={antonyJeesImg}
                                     alt="Antony Jees"
-                                    className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity hover:scale-105 duration-500"
+                                    className="w-full h-full object-cover transition-all duration-700 scale-110 group-hover:scale-100"
                                 />
-                                {/* Overlay/Fallback if image fails or for style */}
-                                <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 to-purple-500/10 mix-blend-overlay"></div>
+                                <div className="absolute inset-0 bg-gradient-to-t from-white/20 dark:from-black/20 via-transparent to-transparent"></div>
                             </div>
-
-                            {/* Decorative Elements around image */}
-                            <div className="absolute -top-4 -right-4 w-20 h-20 bg-blue-500/20 rounded-full blur-xl"></div>
-                            <div className="absolute -bottom-4 -left-4 w-20 h-20 bg-purple-500/20 rounded-full blur-xl"></div>
                         </div>
                     </motion.div>
                 </div>
@@ -110,14 +192,21 @@ const Hero = () => {
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 1, duration: 1 }}
-                className="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2"
+                transition={{ delay: 2.5, duration: 1 }}
+                className="absolute bottom-10 left-1/2 transform -translate-x-1/2 hidden lg:flex flex-col items-center gap-4"
             >
-                <span className="text-gray-500 text-sm uppercase tracking-widest">Scroll</span>
-                <div className="w-0.5 h-16 bg-gradient-to-b from-blue-500 to-transparent"></div>
+                <div className="w-6 h-10 rounded-full border-2 border-black/10 dark:border-white/10 flex justify-center p-2">
+                    <motion.div
+                        animate={{ y: [0, 12, 0] }}
+                        transition={{ repeat: Infinity, duration: 1.5 }}
+                        className="w-1 h-2 bg-black/30 dark:bg-white/30 rounded-full"
+                    />
+                </div>
             </motion.div>
         </section>
     );
 };
 
 export default Hero;
+
+

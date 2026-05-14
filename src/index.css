@@ -1,19 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
-@theme {
-  --color-primary: #3b82f6;
-  --color-secondary: #8b5cf6;
-  --color-dark-bg: #0a0a0a;
-  --color-card-bg: rgba(255, 255, 255, 0.05);
+@custom-variant dark (&:is(.dark *));
 
-  --font-display: "Inter", sans-serif;
-  --font-body: "Inter", sans-serif;
+@theme {
+  --color-primary: #ffffff;
+  --color-secondary: #9ca3af;
+  --color-mac-blue: #007aff;
+  --color-mac-bg: #000000;
+  --color-mac-card: rgba(20, 20, 20, 0.6);
+
+  --font-display: "Fira Code", monospace;
+  --font-body: "Fira Code", monospace;
 }
 
 :root {
-  font-family: "Inter", sans-serif;
-  background-color: var(--color-dark-bg);
+  font-family: "Fira Code", monospace;
+  background-color: #f3f4f6;
+  color: #1f2937;
+}
+
+:root.dark {
+  background-color: #000000;
   color: #ffffff;
 }
 
@@ -21,24 +29,123 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
-  background-color: #030014;
-  /* Deep dark blue/purple bg */
+  background-color: #f3f4f6;
+  color: #1f2937;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
+
+.dark body {
+  background-color: #000000;
+  color: #ffffff;
+  /* Dark mesh background effect */
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(0, 122, 255, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(255, 59, 48, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(0, 122, 255, 0.1) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+.mac-glass {
+  background: rgba(243, 244, 246, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.03);
+  transition: all 0.3s ease;
+}
+
+.dark .mac-glass {
+  background: rgba(20, 20, 20, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+}
+
+.mac-border {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.dark .mac-border {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mac-button-red { background: #ff5f56; }
+.mac-button-yellow { background: #ffbd2e; }
+.mac-button-green { background: #27c93f; }
+
+.text-mac-blue { color: #007aff; }
 
 /* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
 }
 
-::-webkit-scrollbar-track {
-  background: #0a0a0a;
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
 }
 
-::-webkit-scrollbar-thumb {
-  background: #3b82f6;
-  border-radius: 4px;
+.animate-blob {
+  animation: blob 7s infinite alternate;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.glow-card {
+  position: relative;
+}
+
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(59, 130, 246, 0.4) 0%, transparent 80%);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glow-card:hover::before {
+  opacity: 1;
 }
