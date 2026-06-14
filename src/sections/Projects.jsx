@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Server, Database, Cloud, ExternalLink } from 'lucide-react';
+import { useMousePosition } from '../hooks/useMousePosition';
 
 const projects = [
     {
@@ -28,9 +29,6 @@ const projects = [
         icon: <Database size={24} />
     }
 ];
-
-import { useRef } from 'react';
-import { useMousePosition } from '../hooks/useMousePosition';
 
 const ProjectCard = ({ project, index }) => {
     const cardRef = useRef(null);
